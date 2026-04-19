@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    
+    <div id="auth-container" class="glass-panel active">
+        <h1>Expense<span class="highlight">Tracker</span></h1>
+        <p class="subtitle">Intelligent financial management</p>
+        
+        <div class="auth-tabs">
+            <button id="tab-login" class="active">Login</button>
+            <button id="tab-register">Register</button>
+        </div>
+
+        <form id="auth-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" class="hidden">
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" id="auth-submit">Login</button>
+        </form>
+        <div id="auth-error" class="error-text"></div>
+    </div>
+
+    <div id="dashboard-container" class="glass-panel hidden">
+        <header>
+            <div>
+                <h2>Hello, <span id="user-display">User</span></h2>
+                <div class="salary-container mt-2" id="salary-view" style="display: none; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.1rem; color: var(--text-muted);">Monthly Salary: <strong style="color: var(--text-main); font-size: 1.2rem;" id="display-salary">$0</strong></span>
+                    <button id="btn-edit-salary" class="btn-small" style="background: rgba(255,255,255,0.5); border: 1px solid var(--glass-border); color: var(--text-main);">Edit</button>
+                </div>
+                <div class="salary-container mt-2" id="salary-edit">
+                    <input type="number" id="inp-salary" placeholder="Set Monthly Salary ($)">
+                    <button id="btn-salary" class="btn-small">Save</button>
+                </div>
+            </div>
+            <button id="btn-logout" class="btn-secondary">Logout</button>
+        </header>
+
+        <div class="stats-grid mt-4">
+            <div class="stat-card">
+                <h3>Total Spent</h3>
+                <p id="total-spent">$0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Savings</h3>
+                <p id="total-savings" class="highlight-green">$0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Top Category</h3>
+                <p id="top-category">-</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid mt-4">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Add Expense</h3>
+                </div>
+                <form id="expense-form">
+                    <input type="number" id="exp-amount" placeholder="Amount ($)" step="0.01" required>
+                    <input type="text" id="exp-desc" placeholder="Description (e.g. Uber ride)">
+                    <select id="exp-category" required style="width:100%; padding:14px 16px; margin-bottom:16px; background:rgba(255,255,255,0.5); border:1px solid var(--glass-border); border-radius:12px; color:var(--text-main); font-size:1rem; outline:none; transition:border 0.3s;">
+                        <option value="" disabled selected style="color:black">Select a Category</option>
+                        <option value="Food" style="color:black">Food</option>
+                        <option value="Travel" style="color:black">Travel</option>
+                        <option value="Shopping" style="color:black">Shopping</option>
+                        <option value="Bills" style="color:black">Bills</option>
+                        <option value="Entertainment" style="color:black">Entertainment</option>
+                        <option value="Other" style="color:black">Other</option>
+                    </select>
+                    <button type="submit">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Recent Expenses</h3>
+                    <div>
+                        <button id="btn-csv" class="btn-small">CSV</button>
+                        <button id="btn-pdf" class="btn-small">PDF</button>
+                    </div>
+                </div>
+                <div class="expense-list" id="expense-list">
+                    <!-- Expenses injected via JS -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid mt-4">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Category Analysis</h3>
+                </div>
+                <!-- Advanced Chart Visualization -->
+                <div style="width: 100%; height: 200px; display: flex; justify-content: center; margin-bottom: 24px;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="analytics-list" id="analytics-list">
+                    <!-- Analytics injected via JS -->
+                </div>
+            </div>
+
+            <div class="panel highlight-panel">
+                <div class="panel-header">
+                    <h3>🤖 Smart AI Insights</h3>
+                </div>
+                <div class="ai-list" id="ai-list">
+                    <!-- AI Tips injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

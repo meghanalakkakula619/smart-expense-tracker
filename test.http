@@ -1,0 +1,80 @@
+### VS Code REST Client Test File
+### Requires the "REST Client" extension by Huachao Mao
+
+@baseUrl = http://127.0.0.1:5000/api
+
+### 1. Register a New User
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "vscode_user",
+    "email": "vscode@example.com",
+    "password": "mypassword123"
+}
+
+###
+
+### 2. Login (This will save the token to a variable)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "username": "vscode_user",
+    "password": "mypassword123"
+}
+
+### Extract Token from login response
+@token = {{login.response.body.access_token}}
+
+###
+
+### 3. Add an Expense (Testing auto-categorization for "uber")
+POST {{baseUrl}}/expenses/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "amount": 15.50,
+    "description": "Uber ride home"
+}
+
+###
+
+### 4. Add another Expense (Testing auto-categorization for "starbucks")
+POST {{baseUrl}}/expenses/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "amount": 6.25,
+    "description": "Morning coffee at Starbucks"
+}
+
+###
+
+### 5. View Expenses
+GET {{baseUrl}}/expenses/
+Authorization: Bearer {{token}}
+
+###
+
+### 6. Set a Budget for Travel
+POST {{baseUrl}}/budgets/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "category": "Travel",
+    "amount": 100.00,
+    "month": 4,
+    "year": 2026
+}
+
+###
+
+### 7. View Analytics & Budget Summary
+GET {{baseUrl}}/analytics/summary
+Authorization: Bearer {{token}}
